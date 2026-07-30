@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Archangel Technologies | Next-Gen Software & Security Systems</title>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -20,7 +19,7 @@
             --steel: #D8DEE8;
             --muted: #7C8B9E;
             --border: rgba(69, 232, 224, 0.15);
-            --glow: 0 0 20px rgba(69, 232, 224, 0.2);
+            --glow: 0 0 20px rgba(69, 232, 224, 0.25);
             --font-head: 'Chakra Petch', sans-serif;
             --font-body: 'Inter', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
@@ -70,25 +69,26 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(6, 9, 17, 0.85);
+            background: rgba(6, 9, 17, 0.9);
             backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(69, 232, 224, 0.15);
         }
 
-        .logo {
+        .logo-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             font-family: var(--font-head);
             font-size: 1.2rem;
             font-weight: 700;
             color: #fff;
         }
 
-        .logo img {
-            height: 38px;
+        .logo-img {
+            height: 42px;
             width: auto;
-            filter: drop-shadow(0 0 6px var(--cyan));
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px var(--cyan));
         }
 
         nav {
@@ -103,7 +103,7 @@
             color: var(--muted);
         }
 
-        nav a:hover {
+        nav a.active, nav a:hover {
             color: var(--cyan);
         }
 
@@ -124,7 +124,6 @@
             transform: translateY(-2px);
             box-shadow: 0 0 30px rgba(69, 232, 224, 0.4);
             color: #000;
-            text-shadow: none;
         }
 
         /* --- Hero Section --- */
@@ -137,14 +136,15 @@
             align-items: center;
             text-align: center;
             position: relative;
-            background: radial-gradient(circle at 50% 40%, rgba(44, 107, 255, 0.12) 0%, transparent 70%);
+            background: radial-gradient(circle at 50% 40%, rgba(44, 107, 255, 0.15) 0%, transparent 70%);
         }
 
-        .hero-logo-mark {
-            width: 140px;
+        .hero-main-logo {
+            width: 220px;
+            max-width: 80%;
             height: auto;
-            margin-bottom: 1.5rem;
-            filter: drop-shadow(0 0 15px var(--cyan));
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 25px rgba(69, 232, 224, 0.4));
             animation: float 4s ease-in-out infinite;
         }
 
@@ -183,8 +183,8 @@
             margin-bottom: 2.5rem;
         }
 
-        /* --- Software Categories --- */
-        .categories {
+        /* --- Features Overview --- */
+        .overview {
             padding: 100px 5%;
             background: var(--bg-alt);
         }
@@ -205,61 +205,27 @@
             font-size: 0.9rem;
         }
 
-        .category-grid {
+        .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
         }
 
-        .cat-card {
+        .card {
             background: var(--card-bg);
             border: 1px solid var(--border);
             padding: 2rem;
             border-radius: 8px;
-            position: relative;
-            overflow: hidden;
             transition: all 0.3s ease;
         }
 
-        .cat-card:hover {
+        .card:hover {
             border-color: var(--cyan);
             transform: translateY(-5px);
             box-shadow: var(--glow);
         }
 
-        .cat-icon {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--cyan);
-            font-family: var(--font-mono);
-        }
-
-        .cat-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .cat-card p {
-            font-size: 0.95rem;
-            color: var(--muted);
-            margin-bottom: 1.5rem;
-        }
-
-        .innovation-tag {
-            border-top: 1px dashed rgba(255, 255, 255, 0.1);
-            padding-top: 1rem;
-            font-size: 0.85rem;
-            color: var(--steel);
-        }
-
-        .innovation-tag strong {
-            color: var(--cyan);
-            font-family: var(--font-mono);
-            display: block;
-            margin-bottom: 0.3rem;
-        }
-
-        /* --- Testimonials Carousel --- */
+        /* --- Testimonials Ticker --- */
         .testimonials {
             padding: 80px 0;
             overflow: hidden;
@@ -312,7 +278,7 @@
             100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        /* --- FAQ Accordion --- */
+        /* --- FAQ --- */
         .faq {
             padding: 100px 5%;
             background: var(--bg-alt);
@@ -357,7 +323,7 @@
             color: var(--cyan);
         }
 
-        /* --- Footer & Links --- */
+        /* --- Footer & Social Icons --- */
         footer {
             background: #020408;
             padding: 80px 5% 40px;
@@ -388,12 +354,32 @@
         }
 
         .footer-links li {
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.8rem;
         }
 
-        .footer-links a {
-            color: var(--muted);
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--steel);
             font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--cyan);
+            transition: transform 0.3s ease, fill 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--cyan);
+        }
+
+        .social-link:hover svg {
+            transform: scale(1.15);
+            fill: #fff;
         }
 
         .footer-bottom {
@@ -405,42 +391,6 @@
             font-family: var(--font-mono);
         }
 
-        /* --- Modal for Terms & Conditions --- */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 5%;
-        }
-
-        .modal-content {
-            background: var(--bg-alt);
-            border: 1px solid var(--cyan);
-            max-width: 700px;
-            max-height: 80vh;
-            overflow-y: auto;
-            padding: 2.5rem;
-            border-radius: 8px;
-            position: relative;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            font-size: 1.5rem;
-            color: var(--muted);
-            cursor: pointer;
-        }
-
         @media (max-width: 768px) {
             header nav { display: none; }
             .hero h1 { font-size: 2.2rem; }
@@ -449,17 +399,16 @@
 </head>
 <body>
 
-    <!-- Header -->
+    <!-- Header Navigation -->
     <header>
-        <div class="logo">
-            <!-- Ensure your image file (e.g., logo.png) is in your repository and update the src accordingly -->
-            <img src="logo.png" alt="Archangel Technologies Winged Sword Logo">
+        <div class="logo-container">
+            <img src="logo.png" alt="Archangel Technologies Logo" class="logo-img">
             ARCHANGEL TECH
         </div>
         <nav>
-            <a href="#categories">Ecosystem</a>
-            <a href="#testimonials">Clients</a>
-            <a href="#faq">FAQ</a>
+            <a href="index.html" class="active">Home</a>
+            <a href="software.html">Software Ecosystem</a>
+            <a href="terms.html">Terms & Conditions</a>
             <a href="#contact">Contact</a>
         </nav>
         <button class="btn-cta" onclick="location.href='mailto:Emrisechefu7@gmail.com'">Get In Touch</button>
@@ -467,69 +416,40 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <img src="logo.png" alt="Archangel Technologies Logo" class="hero-logo-mark">
-        <div class="eyebrow">// ENTERPRISE SOFTWARE ENGINE</div>
+        <img src="logo.png" alt="Archangel Technologies Logo" class="hero-main-logo">
+        <div class="eyebrow">// ENTERPRISE SOFTWARE ARCHITECTURE</div>
         <h1>ARCHANGEL <span>TECHNOLOGIES</span></h1>
-        <p>Architecting high-performance software, autonomous AI tools, ironclad cybersecurity platforms, and specialized operating environments engineered for zero-downtime performance.</p>
-        <button class="btn-cta" onclick="location.href='#categories'">Explore Software Categories</button>
+        <p>Architecting high-performance software systems, autonomous AI tools, ironclad cybersecurity platforms, and bespoke operating environments engineered for zero-downtime reliability.</p>
+        <div style="display: flex; gap: 1rem;">
+            <button class="btn-cta" onclick="location.href='software.html'">Explore Software Categories</button>
+            <a href="terms.html" style="padding: 0.6rem 1.4rem; border: 1px solid var(--cyan); border-radius: 4px; font-family: var(--font-head); font-weight: 700;">Legal Terms</a>
+        </div>
     </section>
 
-    <!-- Software Categories Section -->
-    <section class="categories" id="categories">
+    <!-- Overview Section -->
+    <section class="overview">
         <div class="section-header">
-            <h2>Software Ecosystem</h2>
-            <p>// RE-ENGINEERING STANDARD PARADIGMS BEYOND EXISTING LIMITS</p>
+            <h2>Core Pillars</h2>
+            <p>// ENGINEERED TO RE-DEFINING INDUSTRY STANDARDS</p>
         </div>
-
-        <div class="category-grid">
-            <!-- Cybersecurity -->
-            <div class="cat-card">
-                <div class="cat-icon">[ 01 ]</div>
-                <h3>Cybersecurity</h3>
-                <p>Proactive defense engines, predictive threat analysis, and automated vulnerability resolution.</p>
-                <div class="innovation-tag">
-                    <strong>Archangel Innovation:</strong>
-                    Zero-latency heuristic monitoring that mitigates zero-day exploits prior to execution.
-                </div>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Cybersecurity Integrations</h3>
+                <p>Advanced, proactive zero-latency threat prevention engines operating with real-time heuristic monitoring.</p>
             </div>
-
-            <!-- Artificial Intelligence -->
-            <div class="cat-card">
-                <div class="cat-icon">[ 02 ]</div>
-                <h3>Artificial Intelligence</h3>
-                <p>Custom autonomous agents, local intelligent engines, and deep domain execution systems.</p>
-                <div class="innovation-tag">
-                    <strong>Archangel Innovation:</strong>
-                    Self-correcting code execution pipelines operating fully offline with minimal resource footprints.
-                </div>
+            <div class="card">
+                <h3>Autonomous AI Agents</h3>
+                <p>Self-correcting localized execution tools built to operate independently and automate complex workflows.</p>
             </div>
-
-            <!-- Utilities & Logistics -->
-            <div class="cat-card">
-                <div class="cat-icon">[ 03 ]</div>
-                <h3>Utility & Logistics</h3>
-                <p>High-throughput data computation, academic logistics suites, and verification engines.</p>
-                <div class="innovation-tag">
-                    <strong>Archangel Innovation:</strong>
-                    Unified calculation & logistics architecture optimized for instant client-side verification.
-                </div>
-            </div>
-
-            <!-- Operating Systems -->
-            <div class="cat-card">
-                <div class="cat-icon">[ 04 ]</div>
-                <h3>Operational Systems</h3>
-                <p>Micro-kernel architectures tailored for specialized enterprise tasks and security-focused workflows.</p>
-                <div class="innovation-tag">
-                    <strong>Archangel Innovation:</strong>
-                    Custom lightweight kernel environments eliminating non-essential system overhead entirely.
-                </div>
+            <div class="card">
+                <h3>Lightweight Kernels</h3>
+                <p>Dedicated micro-operating system environments tailored specifically for high-security enterprise tasks.</p>
             </div>
         </div>
     </section>
 
     <!-- Animated Testimonials Carousel -->
-    <section class="testimonials" id="testimonials">
+    <section class="testimonials">
         <div class="section-header">
             <h2>Client Verification</h2>
             <p>// FEEDBACK FROM THE FRONT LINES</p>
@@ -548,7 +468,7 @@
                     <p>"Custom AI agents deployed on time and performing well beyond our initial specifications."</p>
                     <div class="author">— Founder, Vault Logistics</div>
                 </div>
-                <!-- Duplicate cards for smooth infinite loop -->
+                <!-- Duplicate cards for seamless looping -->
                 <div class="test-card">
                     <p>"Archangel Technologies built an infrastructure that simplified our operation entirely. Flawless execution."</p>
                     <div class="author">— Engineering Director, Nexus Corp</div>
@@ -565,65 +485,89 @@
         </div>
     </section>
 
-    <!-- FAQ Accordion -->
-    <section class="faq" id="faq">
+    <!-- Interactive FAQ -->
+    <section class="faq">
         <div class="section-header">
             <h2>Frequently Asked Questions</h2>
-            <p>// QUICK ANSWERS</p>
+            <p>// INTERACTIVE KNOWLEDGE BASE</p>
         </div>
 
         <div class="faq-item">
-            <button class="faq-question">What services does Archangel Technologies offer? <span>+</span></button>
+            <button class="faq-question">What software categories does Archangel Technologies build? <span>+</span></button>
             <div class="faq-answer">
-                We specialize in custom enterprise software development, bespoke cybersecurity integrations, artificial intelligence tools, and lightweight utility systems built for speed and resilience.
+                We build custom enterprise software across Cybersecurity, Artificial Intelligence, High-Throughput Utilities, and Specialized Operating Systems.
             </div>
         </div>
 
         <div class="faq-item">
-            <button class="faq-question">How can we request a custom solution or consultation? <span>+</span></button>
+            <button class="faq-question">How do we initiate a custom software build? <span>+</span></button>
             <div class="faq-answer">
-                You can reach us directly via our direct contact channels below or email us at Emrisechefu7@gmail.com with your project outline.
+                Directly contact our team via email at Emrisechefu7@gmail.com or connect through our social media channels below.
             </div>
         </div>
 
         <div class="faq-item">
-            <button class="faq-question">Can you upgrade existing platforms without downtime? <span>+</span></button>
+            <button class="faq-question">Are software solutions deployed zero-downtime? <span>+</span></button>
             <div class="faq-answer">
-                Yes. We engineer modular solutions designed for seamless backend replacement and automated CI/CD deployment without interrupting live client operations.
+                Yes. All core architectures feature automated CI/CD pipelines designed to update live platforms without interrupting operations.
             </div>
         </div>
     </section>
 
-    <!-- Footer Section -->
+    <!-- Footer with SVG Social Media Logos -->
     <footer id="contact">
         <div class="footer-grid">
             <div class="footer-brand">
-                <h3>ARCHANGEL TECHNOLOGIES</h3>
-                <p>Deploying mission-critical software solutions designed for absolute precision and continuous reliability.</p>
+                <div class="logo-container" style="margin-bottom: 1rem;">
+                    <img src="logo.png" alt="Archangel Technologies Logo" class="logo-img">
+                    ARCHANGEL TECH
+                </div>
+                <p>Architecting software, cybersecurity, and AI solutions with uncompromising performance.</p>
             </div>
 
             <div class="footer-links">
-                <h4>Direct Communication</h4>
+                <h4>Direct Contact</h4>
                 <ul>
-                    <li>Email: <a href="mailto:Emrisechefu7@gmail.com">Emrisechefu7@gmail.com</a></li>
-                    <li>Status: <span style="color: var(--cyan);">Available for Projects</span></li>
+                    <li>
+                        <a href="mailto:Emrisechefu7@gmail.com" class="social-link">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            Emrisechefu7@gmail.com
+                        </a>
+                    </li>
+                    <li style="margin-top: 0.5rem; color: var(--cyan); font-family: var(--font-mono); font-size: 0.85rem;">Status: Operational & Available</li>
                 </ul>
             </div>
 
             <div class="footer-links">
-                <h4>Social Channels</h4>
+                <h4>Social Media Handles</h4>
                 <ul>
-                    <li><a href="https://x.com/Archangel6td8" target="_blank">X (Twitter)</a></li>
-                    <li><a href="https://www.instagram.com/archangel6td8?igsh=MXFoZGprbWYzZG54Yg==" target="_blank">Instagram</a></li>
-                    <li><a href="https://www.facebook.com/share/1C4zicb2QY/" target="_blank">Facebook</a></li>
+                    <li>
+                        <a href="https://x.com/Archangel6td8" target="_blank" class="social-link">
+                            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            X (Twitter) @Archangel6td8
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/archangel6td8?igsh=MXFoZGprbWYzZG54Yg==" target="_blank" class="social-link">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            Instagram @archangel6td8
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/share/1C4zicb2QY/" target="_blank" class="social-link">
+                            <svg viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+                            Facebook Handle
+                        </a>
+                    </li>
                 </ul>
             </div>
 
             <div class="footer-links">
-                <h4>Legal & Info</h4>
+                <h4>Pages</h4>
                 <ul>
-                    <li><a href="#" id="openTerms">Terms & Conditions</a></li>
-                    <li><a href="#categories">Software List</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="software.html">Software Ecosystem</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
                 </ul>
             </div>
         </div>
@@ -633,28 +577,7 @@
         </div>
     </footer>
 
-    <!-- Terms and Conditions Modal -->
-    <div class="modal" id="termsModal">
-        <div class="modal-content">
-            <span class="close-modal" id="closeTerms">&times;</span>
-            <h2>Terms & Conditions</h2>
-            <br>
-            <p style="color: var(--muted); font-size: 0.9rem;">
-                <strong>1. Acceptance of Terms</strong><br>
-                By accessing or utilizing software solutions provided by Archangel Technologies, you agree to comply with and be bound by these service terms.<br><br>
-                
-                <strong>2. Intellectual Property</strong><br>
-                All software architectures, original code bases, and branding materials created by Archangel Technologies remain protected IP until transfer agreements are finalized.<br><br>
-                
-                <strong>3. Service Reliability</strong><br>
-                While our systems are engineered for high-availability operational integrity, Archangel Technologies provides software tools configured to client specifications with guaranteed post-deployment optimization support.
-            </p>
-        </div>
-    </div>
-
-    <!-- JavaScript Interactivity -->
     <script>
-        // FAQ Accordion functionality
         document.querySelectorAll('.faq-question').forEach(button => {
             button.addEventListener('click', () => {
                 const faqItem = button.parentElement;
@@ -662,26 +585,6 @@
                 button.querySelector('span').textContent = faqItem.classList.contains('active') ? '-' : '+';
             });
         });
-
-        // Modal opening/closing functionality
-        const modal = document.getElementById('termsModal');
-        const openBtn = document.getElementById('openTerms');
-        const closeBtn = document.getElementById('closeTerms');
-
-        openBtn.onclick = (e) => {
-            e.preventDefault();
-            modal.style.display = 'flex';
-        }
-
-        closeBtn.onclick = () => {
-            modal.style.display = 'none';
-        }
-
-        window.onclick = (event) => {
-            if (event.target === modal) {
-                modal.style.display = 'none';
-            }
-        }
     </script>
 </body>
 </html>
