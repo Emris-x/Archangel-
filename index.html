@@ -66,12 +66,11 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            padding: 1.2rem 5%;
+            padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.4s ease;
-            background: rgba(6, 9, 17, 0.8);
+            background: rgba(6, 9, 17, 0.85);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -81,15 +80,15 @@
             align-items: center;
             gap: 12px;
             font-family: var(--font-head);
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #fff;
         }
 
-        .logo svg {
-            width: 32px;
-            height: 32px;
-            filter: drop-shadow(0 0 8px var(--cyan));
+        .logo img {
+            height: 38px;
+            width: auto;
+            filter: drop-shadow(0 0 6px var(--cyan));
         }
 
         nav {
@@ -139,6 +138,19 @@
             text-align: center;
             position: relative;
             background: radial-gradient(circle at 50% 40%, rgba(44, 107, 255, 0.12) 0%, transparent 70%);
+        }
+
+        .hero-logo-mark {
+            width: 140px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px var(--cyan));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
         .eyebrow {
@@ -216,7 +228,7 @@
         }
 
         .cat-icon {
-            font-size: 2rem;
+            font-size: 1.5rem;
             margin-bottom: 1rem;
             color: var(--cyan);
             font-family: var(--font-mono);
@@ -258,7 +270,6 @@
             width: 100%;
             overflow: hidden;
             white-space: nowrap;
-            position: relative;
         }
 
         .ticker-wrap:hover .ticker {
@@ -301,7 +312,7 @@
             100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        /* --- Interactive FAQ Accordion --- */
+        /* --- FAQ Accordion --- */
         .faq {
             padding: 100px 5%;
             background: var(--bg-alt);
@@ -441,14 +452,12 @@
     <!-- Header -->
     <header>
         <div class="logo">
-            <svg viewBox="0 0 100 100">
-                <path d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="none" stroke="#45E8E0" stroke-width="4"/>
-                <path d="M50 20 L50 80 M30 40 L70 40" stroke="#45E8E0" stroke-width="4"/>
-            </svg>
+            <!-- Ensure your image file (e.g., logo.png) is in your repository and update the src accordingly -->
+            <img src="logo.png" alt="Archangel Technologies Winged Sword Logo">
             ARCHANGEL TECH
         </div>
         <nav>
-            <a href="#categories">Software Solutions</a>
+            <a href="#categories">Ecosystem</a>
             <a href="#testimonials">Clients</a>
             <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
@@ -458,10 +467,11 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <img src="logo.png" alt="Archangel Technologies Logo" class="hero-logo-mark">
         <div class="eyebrow">// ENTERPRISE SOFTWARE ENGINE</div>
         <h1>ARCHANGEL <span>TECHNOLOGIES</span></h1>
-        <p>Architecting high-performance software, autonomous AI tools, ironclad cybersecurity platforms, and bespoke operating environments engineered for zero-downtime operations.</p>
-        <button class="btn-cta" onclick="location.href='#categories'">Explore Software Innovations</button>
+        <p>Architecting high-performance software, autonomous AI tools, ironclad cybersecurity platforms, and specialized operating environments engineered for zero-downtime performance.</p>
+        <button class="btn-cta" onclick="location.href='#categories'">Explore Software Categories</button>
     </section>
 
     <!-- Software Categories Section -->
@@ -538,7 +548,7 @@
                     <p>"Custom AI agents deployed on time and performing well beyond our initial specifications."</p>
                     <div class="author">— Founder, Vault Logistics</div>
                 </div>
-                <!-- Duplicate for seamless infinite loop -->
+                <!-- Duplicate cards for smooth infinite loop -->
                 <div class="test-card">
                     <p>"Archangel Technologies built an infrastructure that simplified our operation entirely. Flawless execution."</p>
                     <div class="author">— Engineering Director, Nexus Corp</div>
