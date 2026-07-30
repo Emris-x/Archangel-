@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Ecosystem | Archangel Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #060911;
+            --bg-alt: #0a0f1c;
+            --card-bg: rgba(16, 23, 42, 0.6);
+            --cyan: #45E8E0;
+            --blue: #2C6BFF;
+            --steel: #D8DEE8;
+            --muted: #7C8B9E;
+            --border: rgba(69, 232, 224, 0.15);
+            --glow: 0 0 20px rgba(69, 232, 224, 0.25);
+            --font-head: 'Chakra Petch', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--steel); font-family: var(--font-body); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: var(--font-head); color: #fff; text-transform: uppercase; }
+        a { color: var(--cyan); text-decoration: none; }
+
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(6, 9, 17, 0.9); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(69, 232, 224, 0.15);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 14px; font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; color: #fff; }
+        .logo-img { height: 42px; width: auto; object-fit: contain; filter: drop-shadow(0 0 8px var(--cyan)); }
+
+        nav { display: flex; gap: 2rem; align-items: center; }
+        nav a { font-size: 0.9rem; font-family: var(--font-mono); color: var(--muted); }
+        nav a.active, nav a:hover { color: var(--cyan); }
+
+        .btn-cta { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #000; font-family: var(--font-head); font-weight: 700; padding: 0.6rem 1.4rem; border-radius: 4px; border: none; cursor: pointer; }
+
+        .page-banner { padding: 160px 5% 60px; text-align: center; background: radial-gradient(circle at 50% 30%, rgba(44, 107, 255, 0.15) 0%, transparent 70%); }
+        .page-banner h1 { font-size: 3rem; margin-bottom: 1rem; }
+
+        .software-list { padding: 60px 5% 100px; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+        .software-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; transition: border-color 0.3s ease; }
+        .software-item:hover { border-color: var(--cyan); box-shadow: var(--glow); }
+
+        .badge { display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan); background: rgba(69, 232, 224, 0.1); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 4px; margin-bottom: 1rem; }
+
+        .innovation-box { margin-top: 1.5rem; padding: 1.5rem; background: rgba(10, 15, 28, 0.8); border-left: 3px solid var(--cyan); border-radius: 4px; }
+        .innovation-box strong { color: var(--cyan); font-family: var(--font-mono); display: block; margin-bottom: 0.4rem; }
+
+        footer { background: #020408; padding: 40px 5%; text-align: center; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Archangel Technologies Logo" class="logo-img">
+            ARCHANGEL TECH
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="software.html" class="active">Software Ecosystem</a>
+            <a href="terms.html">Terms & Conditions</a>
+        </nav>
+        <button class="btn-cta" onclick="location.href='mailto:Emrisechefu7@gmail.com'">Get In Touch</button>
+    </header>
+
+    <section class="page-banner">
+        <h1>SOFTWARE <span>ECOSYSTEM</span></h1>
+        <p style="color: var(--muted); font-family: var(--font-mono);">// CATEGORIES & ARCHANGEL INNOVATIONS</p>
+    </section>
+
+    <section class="software-list">
+        <!-- Cybersecurity -->
+        <div class="software-item">
+            <span class="badge">CATEGORY 01</span>
+            <h2>Cybersecurity & Threat Defense Engines</h2>
+            <p style="margin-top: 0.5rem; color: var(--steel);">Enterprise-grade security suites featuring active memory inspection, endpoint protection, and automated patch execution.</p>
+            <div class="innovation-box">
+                <strong>Archangel Innovation vs Existing Standard:</strong>
+                Standard cybersecurity tools rely on signature updates after an exploit is discovered. Archangel Technologies integrates real-time heuristic monitoring that predicts and quarantines zero-day exploits before malicious payloads can execute.
+            </div>
+        </div>
+
+        <!-- Artificial Intelligence -->
+        <div class="software-item">
+            <span class="badge">CATEGORY 02</span>
+            <h2>Autonomous Artificial Intelligence Systems</h2>
+            <p style="margin-top: 0.5rem; color: var(--steel);">Custom AI agents designed to execute code independently, parse massive code repositories, and automate complex developer workflows.</p>
+            <div class="innovation-box">
+                <strong>Archangel Innovation vs Existing Standard:</strong>
+                Unlike standard cloud-restricted AI tools, Archangel AI systems run locally with minimal RAM consumption, complete offline operation, and self-correcting logic loops.
+            </div>
+        </div>
+
+        <!-- High-Performance Utilities -->
+        <div class="software-item">
+            <span class="badge">CATEGORY 03</span>
+            <h2>High-Throughput Utilities & Logistics</h2>
+            <p style="margin-top: 0.5rem; color: var(--steel);">Unified calculation engines, academic portal frameworks, and automated client verification platforms.</p>
+            <div class="innovation-box">
+                <strong>Archangel Innovation vs Existing Standard:</strong>
+                Traditional web applications rely heavily on slow, database-bound server requests. Our utility architectures process calculations on client-side WebAssembly layers for instantaneous processing speeds.
+            </div>
+        </div>
+
+        <!-- Operating Systems -->
+        <div class="software-item">
+            <span class="badge">CATEGORY 04</span>
+            <h2>Specialized Micro-Kernel Operating Systems</h2>
+            <p style="margin-top: 0.5rem; color: var(--steel);">Ultra-lightweight operating environments tailored strictly for specialized computing and mission-critical server nodes.</p>
+            <div class="innovation-box">
+                <strong>Archangel Innovation vs Existing Standard:</strong>
+                We strip away legacy OS bloatware, leaving a minimal, kernel-hardened environment that boots in milliseconds and reduces server memory overhead by over 70%.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Archangel Technologies. All Rights Reserved. | <a href="terms.html">Legal Terms</a>
+    </footer>
+
+</body>
+</html>
+
