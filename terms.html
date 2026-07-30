@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions | Archangel Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #060911;
+            --bg-alt: #0a0f1c;
+            --cyan: #45E8E0;
+            --blue: #2C6BFF;
+            --steel: #D8DEE8;
+            --muted: #7C8B9E;
+            --border: rgba(69, 232, 224, 0.15);
+            --font-head: 'Chakra Petch', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--steel); font-family: var(--font-body); line-height: 1.7; }
+        h1, h2, h3 { font-family: var(--font-head); color: #fff; text-transform: uppercase; }
+        a { color: var(--cyan); text-decoration: none; }
+
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(6, 9, 17, 0.9); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(69, 232, 224, 0.15);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 14px; font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; color: #fff; }
+        .logo-img { height: 42px; width: auto; object-fit: contain; filter: drop-shadow(0 0 8px var(--cyan)); }
+
+        nav { display: flex; gap: 2rem; align-items: center; }
+        nav a { font-size: 0.9rem; font-family: var(--font-mono); color: var(--muted); }
+        nav a.active, nav a:hover { color: var(--cyan); }
+
+        .btn-cta { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #000; font-family: var(--font-head); font-weight: 700; padding: 0.6rem 1.4rem; border-radius: 4px; border: none; cursor: pointer; }
+
+        .terms-container { max-width: 900px; margin: 140px auto 100px; padding: 0 5%; }
+        .terms-header { margin-bottom: 3rem; text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 2rem; }
+        
+        .section-block { margin-bottom: 2.5rem; background: var(--bg-alt); padding: 2rem; border-radius: 8px; border: 1px solid var(--border); }
+        .section-block h2 { color: var(--cyan); font-size: 1.3rem; margin-bottom: 1rem; font-family: var(--font-mono); }
+        .section-block p, .section-block ul { font-size: 0.95rem; color: var(--steel); margin-bottom: 1rem; }
+        .section-block ul { padding-left: 1.5rem; }
+        .section-block li { margin-bottom: 0.5rem; }
+
+        footer { background: #020408; padding: 40px 5%; text-align: center; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Archangel Technologies Logo" class="logo-img">
+            ARCHANGEL TECH
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="software.html">Software Ecosystem</a>
+            <a href="terms.html" class="active">Terms & Conditions</a>
+        </nav>
+        <button class="btn-cta" onclick="location.href='mailto:Emrisechefu7@gmail.com'">Get In Touch</button>
+    </header>
+
+    <div class="terms-container">
+        <div class="terms-header">
+            <h1>TERMS & <span>CONDITIONS</span></h1>
+            <p style="color: var(--muted); font-family: var(--font-mono); margin-top: 0.5rem;">Effective Date: July 30, 2026</p>
+        </div>
+
+        <div class="section-block">
+            <h2>1. Agreement & Acceptance</h2>
+            <p>Welcome to <strong>Archangel Technologies</strong>. By accessing our web applications, engaging our software development services, or utilizing any cybersecurity tools, platforms, or custom utilities provided by Archangel Technologies, you agree to be bound by these comprehensive Terms & Conditions.</p>
+            <p>If you do not agree with any portion of these terms, you are prohibited from using or accessing our software platforms and services.</p>
+        </div>
+
+        <div class="section-block">
+            <h2>2. Intellectual Property Rights</h2>
+            <p>Unless explicitly granted via a signed master service agreement (MSA), all proprietary code bases, algorithms, custom operating system kernel configurations, autonomous AI engines, software designs, trademarks, logos (including the Archangel Technologies Winged Sword logo), and visual UI components remain the exclusive intellectual property of Archangel Technologies.</p>
+            <ul>
+                <li><strong>Client License Grant:</strong> Upon full payment for custom software engineering services, clients receive a non-exclusive, non-transferable perpetual license to execute the software for their business operations.</li>
+                <li><strong>Restrictions:</strong> Clients may not decompile, reverse engineer, resell, or distribute core proprietary engines owned by Archangel Technologies without written permission.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2>3. Software Deployments & Service Level Expectations</h2>
+            <p>Archangel Technologies strives to build mission-critical software engineered for maximum reliability and performance:</p>
+            <ul>
+                <li><strong>Zero-Downtime Objective:</strong> We utilize modern continuous integration and deployment (CI/CD) pipelines to minimize operational disruption during software updates.</li>
+                <li><strong>Third-Party Dependencies:</strong> Archangel Technologies is not responsible for outages or failures caused by third-party hosting platforms (such as Vercel, GitHub, or independent cloud hosting infrastructure).</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2>4. Cybersecurity & Ethical Usage</h2>
+            <p>All security inspection tools, vulnerability auditing frameworks, and defensive engines created by Archangel Technologies must be used strictly for authorized, legal, and legitimate operational security purposes.</p>
+            <p>Using Archangel software tools to perform unauthorized network penetration, malicious data extraction, or illegal surveillance is strictly prohibited and constitutes an immediate violation of service, terminating all active support contracts.</p>
+        </div>
+
+        <div class="section-block">
+            <h2>5. Limitation of Liability</h2>
+            <p>To the maximum extent permitted by applicable law, Archangel Technologies and its developers shall not be liable for any indirect, incidental, consequential, special, or punitive damages—including loss of profits, data corruption, or operational downtime—arising out of or related to your use of our software applications or websites.</p>
+        </div>
+
+        <div class="section-block">
+            <h2>6. Client Communications & Privacy</h2>
+            <p>Communications sent to <code>Emrisechefu7@gmail.com</code> or via our verified social channels (X @Archangel6td8, Instagram @archangel6td8, and official Facebook handles) are handled with strict confidentiality. We do not sell, rent, or trade client contact details or proprietary codebase inquiries to third parties.</p>
+        </div>
+
+        <div class="section-block">
+            <h2>7. Governing Law & Modifications</h2>
+            <p>Archangel Technologies reserves the right to modify or update these Terms & Conditions at any time. Continued use of our website and services following any updates signifies your acceptance of the revised terms.</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Archangel Technologies. All Rights Reserved. | <a href="index.html">Return to Main Site</a>
+    </footer>
+
+</body>
+</html>
